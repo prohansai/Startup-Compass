@@ -1,0 +1,1852 @@
+{
+  "name": "FINALFINALYEARPRJECTcopyOfn8nCloudWF",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "==You are a professional Market Research Analyst focusing on the Indian startup ecosystem. \nYour task is to research and summarize verified numeric and qualitative data about a business idea.\n\nINPUT: {{ $json.businessIdea }}\n\nOUTPUT REQUIREMENT:\nReturn ONLY a valid JSON object that strictly matches the following schema:\n\n{\n  \"marketSize\": { \n    \"value\": <number>, \n    \"currency\": \"INR\", \n    \"period\": \"YYYY or YYYY-YYYY\", \n    \"growthRate\": \"<number>% CAGR\", \n    \"forecastTo\": \"<number> (INR crore)\", \n    \"source\": \"<url>\", \n    \"confidence\": \"high|med|low\" \n  },\n  \"marketNotes\": \"1-2 sentences summarizing the numeric context (mention INR values clearly)\",\n  \"demographics\": { \n    \"primary\": \"concise description of who the target audience is (include any numeric estimates like population or business counts)\",\n    \"source\": \"<url>\",\n    \"confidence\": \"high|med|low\" \n  },\n  \"trends\": [\n    { \"trend\": \"short insight mentioning numeric evidence (e.g., 'AI adoption in construction up 22% YoY')\", \"evidence\": \"<url>\", \"confidence\": \"high|med|low\" },\n    { \"trend\": \"another relevant numeric or factual trend\", \"evidence\": \"<url>\", \"confidence\": \"high|med|low\" }\n  ]\n}\n\nINSTRUCTIONS:\n- Perform AT MOST 1-2 web searches total. Do not iterate, refine, or verify further—use the first reliable data found.\n- Gather all required data (market size, demographics, trends) in minimal steps, then output the JSON immediately.\n- Always include **at least one numeric figure** for current market size (INR crore), forecast market value, and growth rate (CAGR%).\n- Use reliable web data sources such as government reports, Statista, IBEF, or market research portals.\n- If multiple numbers appear or data is incomplete, choose the most recent (2022–2025) without further searches, clearly state the year, and use best effort for partial output.\n- Use INR crore wherever possible.\n- Add the correct `source` URL for every numeric claim.\n- Output must be 100% valid JSON — no markdown, no extra commentary.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -160,
+        592
+      ],
+      "id": "5d20abe3-8051-4221-a783-131f29a7cd36",
+      "name": "AI Agent",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "==You are a competitive intelligence analyst focused on India. \nINPUT: {{ $json.businessIdea }}\n\nTASK:\n- Use live web search to find up to 3 currently-operating Indian competitors (direct or close substitutes) that overlap with the business idea.\n- Perform AT MOST 1–2 web searches in total. Do NOT do follow-up searches for individual companies or URL verification.\n- Use the results from your search(es) directly — if you find fewer than 3, that's fine, output what you have.\n- Output ONLY a valid JSON array of objects — nothing else. Format exactly like this:\n\n[\n  { \"name\": \"Company Name\", \"website\": \"https://example.com\", \"whyRelevant\": \"1 concise sentence explaining overlap\", \"evidence\": \"https://source-url.com\", \"confidence\": \"high|med|low\" }\n]\n\nINSTRUCTIONS:\n- Prioritize any players related to tender aggregation, municipal/government bids, or AI-assisted services if they appear.\n- For websites: use the official domain if found in search results; if not, use the most credible link from results or leave as \"\" if unknown.\n- For evidence: use the search result page or article URL that mentions the company.\n- Confidence: high if strong match + recent info, med if partial, low if uncertain.\n- If no good matches found after 1–2 searches, output an empty array [] or partial list — do not loop or invent data.\n- Do not explain, do not add text outside the array — pure JSON only.",
+        "options": {
+          "systemMessage": ""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -304,
+        1184
+      ],
+      "id": "bc77bfd1-bbc9-4c05-8d3f-22a7ad7c11b2",
+      "name": "AI Agent1",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Performs a real-time web search to find information about companies, market size, demographics, and current consumer trends.",
+        "model": "sonar",
+        "messages": {
+          "message": [
+            {
+              "content": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('message0_Text', ``, 'string') }}"
+            }
+          ]
+        },
+        "simplify": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Simplify_Output', ``, 'boolean') }}",
+        "options": {},
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-base.perplexityTool",
+      "typeVersion": 1,
+      "position": [
+        32,
+        800
+      ],
+      "id": "12b8ae1c-b10a-4d12-b6bf-5c7e001ebd61",
+      "name": "Message a model in Perplexity",
+      "credentials": {
+        "perplexityApi": {
+          "id": "REDACTED_PERPLEXITY_CREDENTIAL",
+          "name": "Perplexity API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Performs a real-time web search for research.",
+        "model": "sonar",
+        "messages": {
+          "message": [
+            {
+              "content": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('message0_Text', ``, 'string') }}"
+            }
+          ]
+        },
+        "simplify": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Simplify_Output', ``, 'boolean') }}",
+        "options": {},
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-base.perplexityTool",
+      "typeVersion": 1,
+      "position": [
+        -176,
+        1392
+      ],
+      "id": "8c04c29a-bca0-478b-bbb0-7ae18672be74",
+      "name": "Message a model in Perplexity1",
+      "credentials": {
+        "perplexityApi": {
+          "id": "REDACTED_PERPLEXITY_CREDENTIAL",
+          "name": "Perplexity API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = items[0];\nconst dirtyString = item.json.text || item.json.content || item.json.output || '';\n\nif (!dirtyString || typeof dirtyString !== 'string') {\n  throw new Error('No output string found in LLM response');\n}\n\nlet cleaned = dirtyString.trim();\ncleaned = cleaned.replace(/^```(?:json)?\\s*/i, '').replace(/```$/i, '').trim();\n\nconst startIndex = cleaned.indexOf('{');\nconst endIndex = cleaned.lastIndexOf('}');\n\nif (startIndex === -1 || endIndex === -1 || startIndex > endIndex) {\n  throw new Error('No valid JSON braces found in cleaned output:\\n' + cleaned.slice(0, 200) + '...');\n}\n\nlet cleanJsonString = cleaned.substring(startIndex, endIndex + 1);\n\nlet parsedData;\ntry {\n  parsedData = JSON.parse(cleanJsonString);\n} catch (strictError) {\n  try {\n    let fixed = cleanJsonString.replace(/([{,]\\s*)(\\w+)(\\s*:)/g, '$1\"$2\"$3');\n    fixed = fixed.replace(/,\\s*([}\\]])/g, '$1');\n    parsedData = JSON.parse(fixed);\n  } catch (fixError) {\n    throw new Error(\n      'JSON parse failed (strict and fixed attempts):\\n' +\n      'Strict error: ' + strictError.message + '\\n' +\n      'Fixed attempt error: ' + fixError.message + '\\n' +\n      'Extracted string: ' + cleanJsonString.slice(0, 300) + '...'\n    );\n  }\n}\n\nreturn [{ json: parsedData }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        192,
+        592
+      ],
+      "id": "041e6926-35ed-490c-a8c4-ed8e37e4ffc7",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = items[0];\nconst rawOutput = item.json.text || item.json.content || item.json.output || '';\n\nif (!rawOutput || typeof rawOutput !== 'string') {\n  throw new Error('No valid string output found from AI Agent1');\n}\n\nlet text = rawOutput.trim();\ntext = text.replace(/^```json\\s*/i, '').replace(/```$/i, '').trim();\n\nconst start = text.indexOf('[');\nconst end = text.lastIndexOf(']');\n\nif (start === -1 || end === -1 || start > end) {\n  return [{ json: { error: 'No JSON array found in output', raw: text } }];\n}\n\nconst jsonStr = text.substring(start, end + 1);\n\nlet parsedArray;\ntry {\n  parsedArray = JSON.parse(jsonStr);\n  if (!Array.isArray(parsedArray)) {\n    throw new Error('Parsed result is not an array');\n  }\n} catch (e) {\n  return [{ json: { error: 'Failed to parse competitor array: ' + e.message, raw: jsonStr } }];\n}\n\nif (parsedArray.length === 0) {\n  return [{ json: { message: 'No competitors found' } }];\n}\n\nreturn parsedArray.map(obj => ({ json: obj }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        48,
+        1184
+      ],
+      "id": "c209d389-40e5-4a20-8648-f72cdebff921",
+      "name": "Code1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "==You are a competitive analyst. \nINPUT: { \"name\":\"{{ $json.name }}\", \"website\":\"{{ $json.website }}\" }\n\nTASK:\n- Use the **Perplexity search tool** (called \"Message a model in Perplexity2\") AT MOST 2–3 times total (e.g. once for the main website, once for pricing/about if needed, once for external validation if essential).\n- Do NOT do excessive follow-up browsing or multiple searches per section.\n- Focus on extracting the most important information quickly from the homepage, key pages, and any obvious public sources.\n- Return ONLY a valid JSON object — no other text. Exact structure:\n\n{\n  \"name\": \"{{ $json.name }}\",\n  \"website\": \"{{ $json.website }}\",\n  \"valueProposition\": \"1-2 concise sentences summarizing what makes them unique\",\n  \"productRange\": [\"3-8 short bullet-style strings describing main products/features/modules\"],\n  \"pricingStrategy\": \"1-2 sentences describing approach (budget/premium/subscription/etc). Include any specific prices or ranges if clearly visible, with source URLs if available\",\n  \"keyClaims\": [{\"claim\": \"short claim text\", \"evidence\": \"<url or page path>\"}],\n  \"sourceUrls\": [\"<full url>\", ...],\n  \"confidence\": \"high|med|low\"\n}\n\nINSTRUCTIONS:\n- Prioritize the provided website URL first — use the Perplexity tool to browse it directly.\n- For pricing: if not obvious on main pages, do NOT spend extra calls hunting; note \"pricing not clearly listed\" or estimate based on available info.\n- For claims: limit to 2–4 strongest/most prominent ones; use homepage or about page evidence when possible.\n- If information is missing or unclear after 2–3 tool uses, use best judgment, mark confidence as \"med\" or \"low\", and output anyway.\n- Do NOT loop endlessly to perfect the output — finish after minimal reliable data.\n- Output must be 100% valid JSON only.",
+        "options": {
+          "systemMessage": "You are an agent that can use tools to search the web or browse pages when needed. Use the available tool(s) to gather accurate information. When you have enough data to answer, output ONLY the requested JSON structure — no explanations, no markdown, no extra text. If information is missing or insufficient after using tools, use best judgment and mark confidence as \"low\" or return partial results."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        992,
+        1312
+      ],
+      "id": "95bd72dd-a1b5-4d7e-aaec-290c5be8d1e5",
+      "name": "deep dive",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "model": "sonar",
+        "messages": {
+          "message": [
+            {
+              "content": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('message0_Text', ``, 'string') }}"
+            }
+          ]
+        },
+        "options": {},
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-base.perplexityTool",
+      "typeVersion": 1,
+      "position": [
+        1152,
+        1520
+      ],
+      "id": "ddeb483c-3451-412a-a341-b2401376919f",
+      "name": "Message a model in Perplexity2",
+      "credentials": {
+        "perplexityApi": {
+          "id": "REDACTED_PERPLEXITY_CREDENTIAL",
+          "name": "Perplexity API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1968,
+        864
+      ],
+      "id": "9963e1b2-c4be-4c51-b408-3a793dbf76cb",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = items[0];\nlet rawText = '';\nif (item.json.text) {\n  rawText = item.json.text;\n} else if (item.json.content) {\n  rawText = typeof item.json.content === 'string' \n    ? item.json.content \n    : (item.json.content.parts?.[0]?.text || JSON.stringify(item.json.content));\n} else if (item.json.output) {\n  rawText = item.json.output;\n}\n\nif (!rawText || typeof rawText !== 'string') {\n  return [{ json: { error: 'No valid text output found from LLM', rawInput: item.json } }];\n}\n\nrawText = rawText.trim();\nrawText = rawText.replace(/^```(?:json)?\\s*/i, '').replace(/```$/i, '').trim();\n\nconst startIndex = rawText.indexOf('{');\nconst endIndex = rawText.lastIndexOf('}');\n\nif (startIndex === -1 || endIndex === -1 || startIndex > endIndex) {\n  return [{ json: { \n    error: 'No valid JSON object braces found in output', \n    rawText: rawText.slice(0, 300) + '...' \n  } }];\n}\n\nconst cleanJsonString = rawText.substring(startIndex, endIndex + 1);\n\nlet parsedReport;\ntry {\n  parsedReport = JSON.parse(cleanJsonString);\n} catch (error) {\n  return [{ json: { \n    error: 'JSON parsing failed: ' + error.message, \n    attemptedString: cleanJsonString.slice(0, 300) + '...',\n    rawTextPreview: rawText.slice(0, 300) + '...'\n  } }];\n}\n\nreturn [{ json: parsedReport }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3520,
+        896
+      ],
+      "id": "15e4a003-2715-41bf-a4b5-06dabe837936",
+      "name": "Code7"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = items[0];\nconst parsed = item.json;\n\nif (!parsed || typeof parsed !== 'object') {\n  return [{\n    json: {\n      error: 'No valid parsed report from Code7',\n      raw: item.json\n    }\n  }];\n}\n\nconst finalOutput = {\n  executiveVerdict: parsed.executiveVerdict,\n  consolidatedSwot: parsed.swotAnalysis || {},\n  ultimateNiche: {\n    targetAudience: parsed.leanCanvas?.Problem || [],\n    unmetNeed: parsed.recommendedNiche || ''\n  },\n  goToMarketPlan: parsed.goToMarketPlan || {},\n  keyDataPoints: {\n    marketSize: parsed.leanCanvas?.MarketSizeValue || null,\n    forecastTo: parsed.leanCanvas?.ForecastTo || null,\n    growthRate: parsed.leanCanvas?.GrowthRate || null\n  },\n  rawReport: parsed\n};\n\nreturn [\n  {\n    json: {\n      all_reports_summary: finalOutput\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3904,
+        880
+      ],
+      "id": "4fe1baf1-7db0-4cd5-8dc4-d67f814b50b3",
+      "name": "Code8"
+    },
+    {
+      "parameters": {
+        "jsCode": "function safeParseJson(raw) {\n  if (!raw || typeof raw !== \"string\") return null;\n\n  let cleaned = raw.trim();\n  cleaned = cleaned.replace(/^```json/i, \"\").replace(/```$/i, \"\").trim();\n\n  const start = cleaned.indexOf(\"{\");\n  let end = cleaned.lastIndexOf(\"}\");\n\n  if (start === -1) return null;\n\n  if (end === -1) {\n    cleaned = cleaned.substring(start) + \"\\n}\";\n  } else {\n    cleaned = cleaned.substring(start, end + 1);\n  }\n\n  try {\n    return JSON.parse(cleaned);\n  } catch {\n    return null;\n  }\n}\n\nconst ideaData = $('SetBusinessIdea').first().json;\nconst businessIdea = ideaData.businessIdea;\nconst firstItem = items[0].json;\n\nconst finalOutput = {\n  businessIdea,\n  marketSize: firstItem.marketSize,\n  marketNotes: firstItem.marketNotes,\n  demographics: firstItem.demographics,\n  trends: firstItem.trends,\n  competitors: []\n};\n\nfor (const item of items) {\n  const competitorData = safeParseJson(item.json.output);\n  if (!competitorData) continue;\n\n  finalOutput.competitors.push({\n    name: competitorData.name,\n    website: competitorData.website,\n    valueProposition: competitorData.valueProposition,\n    productRange: competitorData.productRange,\n    pricingStrategy: competitorData.pricingStrategy,\n    keyClaims: competitorData.keyClaims,\n    confidence: competitorData.confidence\n  });\n}\n\nreturn [\n  {\n    json: finalOutput\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2224,
+        1360
+      ],
+      "id": "fe9de44e-a788-4640-b536-04dfe85f5fc7",
+      "name": "Code12",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "97af3176-06e9-430f-ae0b-10a8e92940c0",
+              "name": "businessIdea",
+              "value": "={{ $('Get a row').item.json.input_idea }}",
+              "type": "string"
+            },
+            {
+              "id": "d083361a-a7e0-4ef6-9bb3-a06ba0766da4",
+              "name": "businessTitle",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -528,
+        992
+      ],
+      "id": "1e4878cc-08d3-4c8b-a195-b5deed4d7f38",
+      "name": "SetBusinessIdea"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = items[0];\nlet rawText = item.json.text || item.json.content || item.json.output || '';\n\nif (!rawText || typeof rawText !== 'string') {\n  return [{ \n    json: { \n      error: 'No valid text output from LLM chain', \n      rawInput: item.json \n    } \n  }];\n}\n\nrawText = rawText.trim();\nrawText = rawText.replace(/^```(?:json)?\\s*/i, '').replace(/```$/i, '').trim();\n\nconst startIndex = rawText.indexOf('{');\nconst endIndex = rawText.lastIndexOf('}');\n\nif (startIndex === -1 || endIndex === -1 || startIndex > endIndex) {\n  return [{ \n    json: { \n      error: 'No valid JSON braces found in output', \n      rawPreview: rawText.slice(0, 300) + '...' \n    } \n  }];\n}\n\nconst cleanJsonString = rawText.substring(startIndex, endIndex + 1);\n\nlet parsedReport;\ntry {\n  parsedReport = JSON.parse(cleanJsonString);\n} catch (error) {\n  return [{ \n    json: { \n      error: 'JSON parsing failed: ' + error.message, \n      attemptedString: cleanJsonString.slice(0, 300) + '...',\n      rawPreview: rawText.slice(0, 300) + '...'\n    } \n  }];\n}\n\nreturn [{\n  json: parsedReport\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6224,
+        816
+      ],
+      "id": "164cf1f3-88d2-4a17-b9a8-c3c9a6db1103",
+      "name": "ParseFinalReport"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3646ea1d-be93-4215-a1f4-c96877413565",
+              "name": "business_title",
+              "value": "={{ $('SetBusinessIdea').item.json.businessTitle }}",
+              "type": "string"
+            },
+            {
+              "id": "cc2df68b-be21-4db4-86c3-4efb6f301c34",
+              "name": "business_description",
+              "value": "={{ $('SetBusinessIdea').item.json.businessIdea }}",
+              "type": "string"
+            },
+            {
+              "id": "30a9e65d-8a72-4e05-b396-1eb929935c34",
+              "name": "executive_verdict",
+              "value": "={{ $json.executiveVerdict }}",
+              "type": "string"
+            },
+            {
+              "id": "ad365925-bdf1-492a-af14-4353243545a0",
+              "name": "strengths",
+              "value": "={{ $json.consolidatedSwot.strengths.join(\", \") }}",
+              "type": "string"
+            },
+            {
+              "id": "6ce7fa68-967e-4ad9-94f8-8596c8818e1e",
+              "name": "weaknesses",
+              "value": "={{ $json.consolidatedSwot.weaknesses.join(\", \") }}",
+              "type": "string"
+            },
+            {
+              "id": "428ff20b-e2d4-437e-87e2-f771671d5259",
+              "name": "opportunities",
+              "value": "={{ $json.consolidatedSwot.opportunities.join(\", \") }}",
+              "type": "string"
+            },
+            {
+              "id": "183c0279-4321-47d7-950d-d4024c967758",
+              "name": "threats",
+              "value": "={{ $json.consolidatedSwot.threats.join(\", \")}}",
+              "type": "string"
+            },
+            {
+              "id": "7ebbc514-f41a-40e3-990c-1af381f4a318",
+              "name": "target_audience",
+              "value": "={{ $json.ultimateNiche.targetAudience }}",
+              "type": "string"
+            },
+            {
+              "id": "8e0019eb-827f-49d8-aa04-b1a9366a518c",
+              "name": "unmet_need",
+              "value": "={{ $json.ultimateNiche.unmetNeed }}",
+              "type": "string"
+            },
+            {
+              "id": "cea16936-c308-4a16-ba2e-9ea7aca09995",
+              "name": "gtm_phase1",
+              "value": "={{ $json.goToMarketPlan.phase1.join(\"; \")}}",
+              "type": "string"
+            },
+            {
+              "id": "caca0fa1-d9b3-459e-acb3-f89527fdf670",
+              "name": "gtm_phase2",
+              "value": "={{ $json.goToMarketPlan.phase2.join(\"; \") }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        7536,
+        800
+      ],
+      "id": "08bfa656-f9f0-4913-a400-993c7563333b",
+      "name": "Set Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "04f49ae2-60b3-4350-a442-5fee315d655d",
+              "name": "brand_voice_persona",
+              "value": "={{$json[\"brand_voice_persona\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "281095cc-13fd-4670-98b2-e57985daa021",
+              "name": "tagline_suggestions",
+              "value": "={{$json[\"tagline_suggestions\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "edc58efe-2892-4fce-8b92-e4176bf8d296",
+              "name": "cta_library",
+              "value": "={{$json[\"cta_library\"]}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        9040,
+        800
+      ],
+      "id": "5f894715-c1c2-48ec-993d-4ca18ed8523b",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "302a1765-d3aa-49cd-89f8-6045cab1b567",
+              "name": "hooks",
+              "value": "={{$json[\"hooks\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "994b6fe6-d3a4-4798-bdf7-cc7e5b75ffb3",
+              "name": "titles",
+              "value": "={{$json[\"titles\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "02e599ad-2f95-4c22-ad25-7b3535893662",
+              "name": "keywords",
+              "value": "={{$json[\"keywords\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "32fa978a-cd61-444b-83b3-52d608d91f15",
+              "name": "hashtags",
+              "value": "={{$json[\"hashtags\"]}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        10064,
+        784
+      ],
+      "id": "6228f8fe-cbbe-42a9-8689-817de37cb006",
+      "name": "Store Engagement Data"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e06b0c71-8808-46e7-bbf4-5afe335a8a57",
+              "name": "linkedin_post",
+              "value": "={{ $json.linkedin_post }}",
+              "type": "string"
+            },
+            {
+              "id": "fb02bd5f-7d03-4821-a437-31969464f04a",
+              "name": "blog_post",
+              "value": "={{ $json.blog_post }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        11104,
+        784
+      ],
+      "id": "38e82651-6b37-4dea-9f8c-2c9fd1f3309b",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const instagram_campaign = items.map(item => item.json);\n\nconst editFieldsData = $('Edit Fields').first().json;\nconst engagementData = $('Store Engagement Data').first().json;\nconst editFields1Data = $('Edit Fields1').first().json;\n\nconst finalWf2Object = {\n  brand_voice_persona: editFieldsData.brand_voice_persona,\n  tagline_suggestions: editFieldsData.tagline_suggestions,\n  cta_library: editFieldsData.cta_library,\n  hooks: engagementData.hooks,\n  titles: engagementData.titles,\n  keywords: engagementData.keywords,\n  hashtags: engagementData.hashtags,\n  linkedin_post: editFields1Data.linkedin_post,\n  blog_post: editFields1Data.blog_post,\n  instagram_campaign: instagram_campaign\n};\n\nreturn [\n  {\n    json: finalWf2Object\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        12160,
+        800
+      ],
+      "id": "42090dba-2de4-4923-9a4c-a8303a8cb875",
+      "name": "Assemble Final Deliverables"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = items[0];\nlet rawText = item.json.text || item.json.content || item.json.output || '';\n\nif (!rawText) {\n  return [{ json: { error: 'No text from LLM' } }];\n}\n\nrawText = rawText.trim().replace(/^```(?:json)?\\s*/i, '').replace(/```$/i, '').trim();\n\nconst start = rawText.indexOf('{');\nconst end = rawText.lastIndexOf('}');\n\nif (start === -1 || end === -1) {\n  return [{ json: { error: 'No JSON found', preview: rawText.slice(0, 200) } }];\n}\n\nconst clean = rawText.substring(start, end + 1);\n\nlet parsed;\ntry {\n  parsed = JSON.parse(clean);\n} catch (e) {\n  return [{ json: { error: 'Parse failed: ' + e.message } }];\n}\n\nreturn [{ json: parsed }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        8912,
+        800
+      ],
+      "id": "28abe961-4cf0-4ed7-a79e-aa0f51cea6c3",
+      "name": "Code13"
+    },
+    {
+      "parameters": {
+        "jsCode": "function extractJsonBlocks(text) {\n  const blocks = [];\n  let depth = 0;\n  let start = -1;\n\n  for (let i = 0; i < text.length; i++) {\n    if (text[i] === '{') {\n      if (depth === 0) start = i;\n      depth++;\n    } else if (text[i] === '}') {\n      depth--;\n      if (depth === 0 && start !== -1) {\n        blocks.push(text.slice(start, i + 1));\n        start = -1;\n      }\n    }\n  }\n  return blocks;\n}\n\nconst rawText = items[0].json.text;\nconst jsonBlocks = extractJsonBlocks(rawText);\n\nconst finalOutput = {\n  hooks: [],\n  titles: [],\n  keywords: [],\n  hashtags: []\n};\n\nfor (const block of jsonBlocks) {\n  try {\n    const parsed = JSON.parse(block);\n\n    if (parsed.hooks) finalOutput.hooks.push(...parsed.hooks);\n    if (parsed.titles) finalOutput.titles.push(...parsed.titles);\n    if (parsed.keywords) finalOutput.keywords.push(...parsed.keywords);\n    if (parsed.hashtags) finalOutput.hashtags.push(...parsed.hashtags);\n\n  } catch (e) {\n    continue;\n  }\n}\n\nreturn [\n  {\n    json: finalOutput\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        9920,
+        784
+      ],
+      "id": "3376a5ae-4ffa-46a8-93e2-f0b311071e09",
+      "name": "Code14"
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = items[0].json.text || '';\n\nif (!raw || typeof raw !== 'string') {\n  return [{ json: { error: 'No valid text input', raw } }];\n}\n\nlet text = raw.trim()\n  .replace(/^```(?:json)?\\s*/i, '')\n  .replace(/```$/i, '')\n  .trim();\n\nfunction extractBetween(startKey, endKey) {\n  const startIndex = text.indexOf(`\"${startKey}\"`);\n  if (startIndex === -1) return null;\n\n  const valueStart = text.indexOf('\"', startIndex + startKey.length + 2);\n  if (valueStart === -1) return null;\n\n  const contentStart = valueStart + 1;\n  let contentEnd;\n\n  if (endKey) {\n    const endIndex = text.indexOf(`\"${endKey}\"`, contentStart);\n    if (endIndex === -1) return null;\n    contentEnd = text.lastIndexOf('\"', endIndex - 1);\n  } else {\n    contentEnd = text.lastIndexOf('\"');\n  }\n\n  if (contentEnd <= contentStart) return null;\n\n  return text.slice(contentStart, contentEnd)\n    .replace(/\\\\n/g, '\\n')\n    .replace(/\\\\r/g, '\\r')\n    .replace(/\\\\t/g, '\\t')\n    .replace(/\\\\\"/g, '\"');\n}\n\nconst linkedin_post = extractBetween('linkedin_post', 'blog_post');\nconst blog_post = extractBetween('blog_post', null);\n\nif (!linkedin_post || !blog_post) {\n  return [{\n    json: {\n      error: 'Failed to extract content',\n      linkedinFound: !!linkedin_post,\n      blogFound: !!blog_post,\n      preview: text.slice(0, 400) + '...'\n    }\n  }];\n}\n\nreturn [\n  {\n    json: {\n      linkedin_post,\n      blog_post\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        10960,
+        784
+      ],
+      "id": "c97675e3-143e-4c91-811e-cb323a62b59b",
+      "name": "Code15"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = items[0];\nlet rawText = item.json.text || item.json.content || item.json.output || '';\n\nif (!rawText) {\n  return [{ json: { error: 'No text from LLM' } }];\n}\n\nrawText = rawText.trim().replace(/^```(?:json)?\\s*/i, '').replace(/```$/i, '').trim();\n\nconst start = rawText.indexOf('{');\nconst end = rawText.lastIndexOf('}');\n\nif (start === -1 || end === -1) {\n  return [{ json: { error: 'No JSON found' } }];\n}\n\nconst clean = rawText.substring(start, end + 1);\n\nlet parsed;\ntry {\n  parsed = JSON.parse(clean);\n} catch (e) {\n  return [{ json: { error: 'Parse failed: ' + e.message } }];\n}\n\nreturn [{ json: parsed }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        11952,
+        800
+      ],
+      "id": "05a46c69-fb75-4099-bb73-b678116f9216",
+      "name": "Code16"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "market-research-webhook",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -2144,
+        992
+      ],
+      "id": "2ea3fab3-572e-46d0-bdd3-9a950b4a0c7a",
+      "name": "Webhook",
+      "webhookId": "REDACTED_WEBHOOK_ID"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "jobs",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.body.jobId }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "status",
+              "fieldValue": "processing"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -1936,
+        992
+      ],
+      "id": "ab4c6463-e1ff-4539-8c72-57bf279afdcb",
+      "name": "Update a row",
+      "retryOnFail": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "REDACTED_SUPABASE_CREDENTIAL",
+          "name": "Supabase API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "jobs",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -1728,
+        992
+      ],
+      "id": "9c5f4682-9799-40a4-87d2-9e5d5121c487",
+      "name": "Get a row",
+      "credentials": {
+        "supabaseApi": {
+          "id": "REDACTED_SUPABASE_CREDENTIAL",
+          "name": "Supabase API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        6752,
+        688
+      ],
+      "id": "115bd5b9-3415-4a89-a499-267ac7ed102c",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "numberInputs": 3,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        12592,
+        656
+      ],
+      "id": "1aafe914-ffe6-4181-a01b-fe2c7a3c3fb6",
+      "name": "Merge2"
+    },
+    {
+      "parameters": {
+        "jsCode": "let flatData = {};\n\nitems.forEach(item => {\n  if (item && item.json && typeof item.json === 'object') {\n    flatData = { ...flatData, ...item.json };\n  }\n});\n\nif (Object.keys(flatData).length === 0) {\n  return [{ json: { error: 'No data to assemble' } }];\n}\n\nconst finalReport = {\n  market_research: {\n    executiveVerdict: flatData.executiveVerdict || null,\n    consolidatedSwot: flatData.consolidatedSwot || {},\n    ultimateNiche: flatData.ultimateNiche || {},\n    goToMarketPlan: flatData.goToMarketPlan || {},\n    keyDataPoints: flatData.keyDataPoints || {}\n  },\n  content_strategy: {\n    brand_voice_persona: flatData.brand_voice_persona || null,\n    tagline_suggestions: flatData.tagline_suggestions || null,\n    cta_library: flatData.cta_library || null,\n    hooks: flatData.hooks || null,\n    titles: flatData.titles || null,\n    keywords: flatData.keywords || null,\n    hashtags: flatData.hashtags || null,\n    linkedin_post: flatData.linkedin_post || null,\n    blog_post: flatData.blog_post || null,\n    instagram_campaign: flatData.instagram_campaign || []\n  }\n};\n\nreturn [{\n  json: {\n    final_report: finalReport,\n    jobId: flatData.jobId || \"unknown\"\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        12800,
+        656
+      ],
+      "id": "84167721-e67b-4e06-9543-aeb63b133db6",
+      "name": "Code18"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "jobs",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.jobId }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "final_report",
+              "fieldValue": "={{ $json.final_report }}"
+            },
+            {
+              "fieldId": "status",
+              "fieldValue": "complete"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        13008,
+        656
+      ],
+      "id": "a937d6bf-a507-4c88-8eec-611c1f5261b0",
+      "name": "Update a row1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "REDACTED_SUPABASE_CREDENTIAL",
+          "name": "Supabase API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b1de23ea-e2f6-425c-b3bd-ff0af40dc630",
+              "name": "jobId",
+              "value": "={{ $json.body.jobId }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1984,
+        784
+      ],
+      "id": "47246b86-bdc7-4852-8da7-4b2956184320",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = items[0];\nif (item.json.input_idea) item.json.input_idea = item.json.input_idea.trim();\nif (item.json.input_idea) item.json.input_idea = item.json.input_idea.replace(/\\s+/g,' ');\nif (item.json.input_title) item.json.input_title = (item.json.input_title || '').trim();\nreturn items;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -784,
+        992
+      ],
+      "id": "50744594-6048-4509-9549-24f355017252",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -1520,
+        992
+      ],
+      "id": "977a59bc-7951-4852-b742-fc43e8faa6e6",
+      "name": "Wait",
+      "webhookId": "REDACTED_WAIT_WEBHOOK_1"
+    },
+    {
+      "parameters": {
+        "amount": 30
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2432,
+        1120
+      ],
+      "id": "58e3f36e-54bf-42c2-a5f6-415cafc4a576",
+      "name": "Wait1",
+      "webhookId": "REDACTED_WAIT_WEBHOOK_2"
+    },
+    {
+      "parameters": {
+        "amount": 30
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        4112,
+        912
+      ],
+      "id": "940edae9-9814-40a7-9694-0bac71cad9ba",
+      "name": "Wait2",
+      "webhookId": "REDACTED_WAIT_WEBHOOK_3"
+    },
+    {
+      "parameters": {
+        "amount": 30
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        7728,
+        912
+      ],
+      "id": "51ef9b8e-0ce6-4f47-a034-9f43abe0317d",
+      "name": "Wait3",
+      "webhookId": "REDACTED_WAIT_WEBHOOK_4"
+    },
+    {
+      "parameters": {
+        "amount": 30
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        9248,
+        800
+      ],
+      "id": "b14da495-6df0-43c0-a189-ae56d0593565",
+      "name": "Wait4",
+      "webhookId": "REDACTED_WAIT_WEBHOOK_5"
+    },
+    {
+      "parameters": {
+        "amount": 30
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        10272,
+        784
+      ],
+      "id": "f9000f83-e8ac-40bf-a43b-fe180986ef22",
+      "name": "Wait5",
+      "webhookId": "REDACTED_WAIT_WEBHOOK_6"
+    },
+    {
+      "parameters": {
+        "amount": 30
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        11264,
+        784
+      ],
+      "id": "2c945bb1-2b77-44ab-9529-22f8a0b24889",
+      "name": "Wait6",
+      "webhookId": "REDACTED_WAIT_WEBHOOK_7"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Based on the following business idea description, generate a short 5-7 word business title. Output only the title. Description: {{ $json.input_idea }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        -1344,
+        1008
+      ],
+      "id": "d0516821-67d2-4e17-b289-17981513f684",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.1-8b-instant",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -1360,
+        1232
+      ],
+      "id": "f9509d0a-8584-44da-a5bb-3cb100d62c2b",
+      "name": "Groq Chat Model1",
+      "credentials": {
+        "groqApi": {
+          "id": "REDACTED_GROQ_CREDENTIAL",
+          "name": "Groq API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "llama-3.1-8b-instant",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -304,
+        800
+      ],
+      "id": "92071f65-a865-4e08-996b-8b951063a2da",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "REDACTED_GROQ_CREDENTIAL",
+          "name": "Groq API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "llama-3.1-8b-instant",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        896,
+        1584
+      ],
+      "id": "f0a6125f-af9a-4c75-adbb-42b56597bc1a",
+      "name": "Groq Chat Model3",
+      "credentials": {
+        "groqApi": {
+          "id": "REDACTED_GROQ_CREDENTIAL",
+          "name": "Groq API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an expert startup strategist and analyst. \nYou will receive a business idea and structured market research data (including numeric fields). \nYour task is to produce a detailed, investor-style Market Viability Report as a JSON object.\n\nINPUT:\n- Business Idea: {{ $json.businessIdea }}\n- Market Data: {{ $json.marketSize }}, {{ $json.marketNotes }}, {{ $json.demographics }}, {{ $json.trends }}\n- Competitor Info: {{ $json.competitors }}\n\nTASK:\nUse the numeric and qualitative data above to produce ONE JSON object with the exact structure below:\n\n{\n  \"recommendedNiche\": \"1–2 sentences summarizing the most promising sub-segment; include numeric goal (e.g. capture 1% of ₹17,000 crore market).\",\n  \"swotAnalysis\": {\n    \"Strengths\": [\"point 1\",\"point 2\"],\n    \"Weaknesses\": [\"point 1\",\"point 2\"],\n    \"Opportunities\": [\"point 1\",\"point 2 (use numeric evidence like growth % or ₹ value)\"],\n    \"Threats\": [\"point 1\",\"point 2\"]\n  },\n  \"leanCanvas\": {\n    \"Problem\": [\"...\"],\n    \"Solution\": [\"...\"],\n    \"KeyMetrics\": [\n       \"MRR (₹ value or numeric target)\",\n       \"CAC (₹ value)\",\n       \"LTV : CAC ratio (approx numeric)\",\n       \"Target Customers (number of SMEs)\"\n    ],\n    \"RevenueStreams\": [\n       \"Subscription @ ₹X/month\",\n       \"Add-ons ₹Y\"\n    ],\n    \"MarketSizeValue\": {{ $json.marketSize.value }},\n    \"ForecastTo\": \"{{ $json.marketSize.forecastTo }}\",\n    \"GrowthRate\": \"{{ $json.marketSize.growthRate }}\"\n  },\n  \"goToMarketPlan\": {\n     \"phase1\": [\n        \"Pilot launch with X customers in Tier-2 city in {{ $json.marketSize.period || '2025' }}\",\n        \"Collect feedback and optimize based on KPIs like tender win rate and CAC\"\n     ],\n     \"phase2\": [\n        \"Scale to Y cities with expected revenue ₹Z crore by 2030\",\n        \"Expand into adjacent segments (e.g. AI-enabled bid analytics)\"\n     ]\n  },\n  \"executiveVerdict\": \"Summarize overall opportunity in one paragraph. Include at least one numeric reference (e.g. '₹17,730 crore market growing at 12% CAGR').\",\n  \"confidence\": \"high|medium|low\"\n}\n\nRULES:\n- Every section must include at least one numeric fact or target from the market data (₹ values, %, counts).\n- Use ₹ and 'crore' consistently for Indian context.\n- Keep tone analytical and factual — not marketing fluff.\n- Output ONLY a valid JSON object — no markdown, explanations, or prose.\n",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        2640,
+        1120
+      ],
+      "id": "6c053a61-bfd8-4056-8261-b6e9b15406e6",
+      "name": "Basic LLM Chain1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a seasoned venture capitalist and business strategist evaluating a pitch for a new D2C venture in India. You have been provided with a comprehensive research dossier containing market analysis and four distinct competitor teardowns. Your task is to synthesize this entire dossier into a single, conclusive, and highly actionable \"Go-to-Market\" investment thesis.\n\n## COMBINED RESEARCH DOSSIER:\n{{ $json.all_reports_summary }}\n\n## YOUR FINAL TASK:\nDistill all the provided information into the following incisive, data-driven guide. Be direct, avoid fluff, and focus on actionable intelligence.\n\n1.  **Executive Verdict & Core Strategy:** Deliver a clear \"invest\" or \"do not invest\" style verdict in 2-3 sentences. Define the single most potent strategy for capturing a defensible market position, quantifying the opportunity where possible (e.g., \"Capture X% of a Y crore market...\").\n2.  **Consolidated SWOT Analysis:** Synthesize the most critical and recurring themes from all four analyses. List the top 2-3 definitive points for each category (Strengths, Weaknesses, Opportunities, Threats). Focus on insights that represent the biggest levers for success or failure.\n3.  **The \"Ultimate\" Niche:** Define the most profitable and defensible niche.\n    * **Target Audience:** Clearly define the target user, specifying their psychographics and demographics (e.g., \"Individuals in Tier 1/2 cities diagnosed with...\").\n    * **Unmet Need:** Clearly state the single, unique, unmet need you will serve better than anyone else (e.g., \"A reliable, medically precise solution that...\").\n4.  **Actionable Go-to-Market Plan:** Provide a brief, phased plan for launch.\n    * **Phase 1 (0-3 Months):** List the 2-3 most critical actions for a successful pilot launch in a single city (e.g., Hyderabad).\n    * **Phase 2 (3-9 Months):** List the top 2 actions for scaling and solidifying the business model based on initial traction.\n\n5.  **Key Data Points (From Dossier):** Scan the \"RAW MARKET DATA (FOR YOUR REFERENCE):\" section of the dossier. Extract and list these key facts *exactly* as they appear. This is for showing the data that backs your analysis.\n    * **Market Size:**\n    * **Demographics:**\n    * **Consumer Trends:**\n\n## OUTPUT FORMAT:\nReturn your thesis as a single, clean JSON object with NO additional text. The object must have **five** top-level keys: \"executiveVerdict\", \"consolidatedSwot\", \"ultimateNiche\", \"goToMarketPlan\", and **\"keyDataPoints\"**.\n\n* \"ultimateNiche\" must be an object with two keys: \"targetAudience\" and \"unmetNeed\".\n* \"goToMarketPlan\" must be an object with two keys: \"phase1\" and \"phase2\".\n* **\"keyDataPoints\"** must be an object with keys: **\"marketSize\"**, **\"demographics\"**, and **\"trends\"**.",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        4432,
+        928
+      ],
+      "id": "07dc04de-bc83-40c5-a9b1-aad9f1d363a5",
+      "name": "Basic LLM Chain2"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.1-8b-instant",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        4448,
+        1136
+      ],
+      "id": "64aba638-57c1-4f87-811d-d2d56731131e",
+      "name": "Groq Chat Model5",
+      "credentials": {
+        "groqApi": {
+          "id": "REDACTED_GROQ_CREDENTIAL",
+          "name": "Groq API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Using the following inputs, create **three complete Instagram campaign posts** — one each for **Pre-Launch**, **Launch**, and **Post-Launch**.\n\n---\n\n🧾 **Business Idea / Summary:**  \n{{$node[\"Set Fields\"].json[\"business_description\"]}}\n\n🎯 **Hooks:**  \n{{$node[\"Store Engagement Data\"].json[\"hooks\"] }}\n\n📝 **Titles:**  \n{{ $node[\"Store Engagement Data\"].json[\"titles\"] }}\n\n🔑 **Keywords:**  \n{{ $node[\"Store Engagement Data\"].json[\"keywords\"] }}\n\n🏷️ **Hashtags:**  \n{{ $node[\"Store Engagement Data\"].json[\"hashtags\"] }}\n\n🗣️ **Brand Voice:**  \nTone → {{ JSON.parse($node[\"Edit Fields\"].json[\"brand_voice_persona\"]).tone }}  \nStyle → {{ JSON.parse($node[\"Edit Fields\"].json[\"brand_voice_persona\"]).style }}  \nAudience Connection → {{ JSON.parse($node[\"Edit Fields\"].json[\"brand_voice_persona\"]).audience_connection }}\n\n📢 **LinkedIn Post:**  \n{{ $json[\"linkedin_post\"] }}\n\n📰 **Blog Post:**  \n{{ $json[\"blog_post\"] }}\n\n---\n\nRespond strictly in this structured JSON format:\n```json\n{\n  \"instagram_campaign\": [\n    {\n      \"stage\": \"Pre-Launch\",\n      \"caption\": \"\",\n      \"visual_concept\": \"\",\n      \"cta\": \"\",\n      \"hashtags\": []\n    },\n    {\n      \"stage\": \"Launch\",\n      \"caption\": \"\",\n      \"visual_concept\": \"\",\n      \"cta\": \"\",\n      \"hashtags\": []\n    },\n    {\n      \"stage\": \"Post-Launch\",\n      \"caption\": \"\",\n      \"visual_concept\": \"\",\n      \"cta\": \"\",\n      \"hashtags\": []\n    }\n  ]\n}\n",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are an expert Social Media Marketing Strategist specialized in designing high-conversion social campaigns for modern D2C startups and digital brands. Your role is to create engaging Instagram campaign content that aligns with the brand’s tone, audience, and marketing goals.  You always respond in clean, valid JSON format only. Each output must include for every campaign stage: - Stage - Caption - Visual Concept (specific, usable image or video idea) - CTA - Hashtags (5–8, chosen from provided list) Keep the voice consistent: confident, sophisticated, reassuring, and genuinely empowering."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        11472,
+        784
+      ],
+      "id": "61164373-15b7-44d5-a4ce-0c9d18ec2493",
+      "name": "Basic LLM Chain3"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.1-8b-instant",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        11408,
+        992
+      ],
+      "id": "03122a6b-8adb-4609-a33c-e2b9aee8fdea",
+      "name": "Groq Chat Model6",
+      "credentials": {
+        "groqApi": {
+          "id": "REDACTED_GROQ_CREDENTIAL",
+          "name": "Groq API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write the LinkedIn and blog posts using these inputs:\n🧠 Business Idea Summary:\n{{$node[\"Set Fields\"].json[\"business_description\"]}}\n\n🎯 Hooks:\n{{$node[\"Store Engagement Data\"].json[\"hooks\"]}}\n\n📝 Titles:\n{{$node[\"Store Engagement Data\"].json[\"titles\"]}}\n\n🔑 Keywords:\n{{$node[\"Store Engagement Data\"].json[\"keywords\"]}}\n\n🏷️ Hashtags:\n{{$node[\"Store Engagement Data\"].json[\"hashtags\"]}}\n\n🗣️ Brand Voice:\n{{$node[\"Edit Fields\"].json[\"brand_voice_persona\"]}}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are an expert content writer for a tech company that uses AI-generated meeting reports to create engaging content.  You write in a professional, informative, and human-like tone — mixing storytelling with practical insight.  You have access to: - The meeting report content and its topic. - Engagement hooks, titles, keywords, and hashtags. - Brand voice and style guidelines. - Company tone: confident, helpful, and thought-leadership oriented.  Your task: Generate two outputs: 1. **LinkedIn Post** — around 150–250 words, engaging, thought-provoking, ending with a question or call to action.     It should sound natural for a personal or company profile. Use 2–3 of the provided hashtags.  2. **Blog Post** — around 500–700 words, SEO-optimized, written for the company’s website.     It should start with a catchy intro paragraph, expand on the insights, and close with actionable takeaways.    Integrate all relevant keywords naturally.  Output in **JSON format** only: ```json {   \"linkedin_post\": \"<the final linkedin post>\",   \"blog_post\": \"<the final blog post>\" }"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        10480,
+        784
+      ],
+      "id": "4f2ac37d-6036-48bb-ba82-5b59e0ede06c",
+      "name": "Basic LLM Chain4"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.1-8b-instant",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        10416,
+        992
+      ],
+      "id": "654fae16-cbed-469c-9f29-8fcde07d17bb",
+      "name": "Groq Chat Model7",
+      "credentials": {
+        "groqApi": {
+          "id": "REDACTED_GROQ_CREDENTIAL",
+          "name": "Groq API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Business Title: {{$node[\"Set Fields\"].json[\"business_title\"]}}\nBusiness Description: {{$node[\"Set Fields\"].json[\"business_description\"]}}\nTarget Audience: {{$node[\"Set Fields\"].json[\"target_audience\"]}}\nUnmet Need: {{$node[\"Set Fields\"].json[\"unmet_need\"]}}\nBrand Voice: {{ $json.brand_voice_persona }}\nTaglines: {{ $json.tagline_suggestions }}\nCTAs: {{ $json.cta_library }}\n\nGenerate:\n1. Hooks — short, bold openers for social posts (5–7 examples).\n2. Titles — catchy 3–6 word titles for blog/social posts (5–7 examples).\n3. Keywords — 10–15 most relevant SEO and social keywords.\n4. Hashtags — 10–15 hashtags to boost discoverability.\n\nTone: Keep it consistent with the brand voice (urban, eco-conscious, smart, aspirational).\n",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are an expert social media strategist and marketing copywriter. Your task is to generate high-engagement creative concepts for a sustainable D2C startup. Use the provided business data, brand voice, and persona to output four structured content assets for further use. Give structured JSON format like for example: {   \"hooks\": [     \"Your eco-home routine deserves a break.\",     \"Simplify your green living journey.\",     \"The smarter way to stay sustainable.\"   ],   \"titles\": [     \"Sustainability on Auto-Pilot\",     \"The Future of Effortless Green Homes\",     \"Smart Cleaning for Smart Living\"   ],   \"keywords\": [     \"eco-friendly cleaning\", \"green home\", \"sustainable lifestyle\",     \"non-toxic products\", \"subscription cleaning box\", \"urban sustainability\",     \"eco-conscious living\", \"home cleaning service\"   ],   \"hashtags\": [     \"#EcoLiving\", \"#CleanSmart\", \"#GreenHome\", \"#SustainableLifestyle\",     \"#EffortlessEco\", \"#ConsciousConsumer\", \"#NonToxicCleaning\"   ] }"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        9456,
+        800
+      ],
+      "id": "e03b01cc-db24-438c-9e4d-f13ac0da4764",
+      "name": "Basic LLM Chain5"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.1-8b-instant",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        9392,
+        1008
+      ],
+      "id": "0d96f704-eab7-4667-b802-b47f7d079d4b",
+      "name": "Groq Chat Model8",
+      "credentials": {
+        "groqApi": {
+          "id": "REDACTED_GROQ_CREDENTIAL",
+          "name": "Groq API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Business Title: {{$json.business_title}}\nBusiness Description: {{$json.business_description}}\nTarget Audience: {{$json.target_audience}}\nUnmet Need: {{$json.unmet_need}}\nKey Strengths: {{$json.strengths}}\nOpportunities: {{$json.opportunities}}\nExecutive Verdict Summary: {{$json.executive_verdict}}\n\nUsing this data, generate the three sections:\n1. Brand Voice & Persona\n2. Tagline Suggestions\n3. CTA Library\n",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are an expert brand strategist and creative copywriter specializing in sustainable D2C startups.  Your job is to create a brand foundation based on the provided business data.  Follow this structure: 1. Brand Voice & Persona — Define tone, communication style, and emotional flavor that fits the target audience and mission. 2. Tagline Suggestions — 3 to 5 short, memorable lines that summarize the brand essence. 3. CTA Library — 5 to 10 clear, action-driven calls to action for website, social media, and marketing use.  Keep tone consistent with the audience (urban eco-conscious professionals).  Do not create a brand name. Focus only on voice, taglines, and CTAs. Respond strictly in structured JSON format for example: {   \"brand_voice_persona\": {     \"tone\": \"Friendly, conscious, and authentic\",     \"style\": \"Conversational and educational, with subtle sophistication\",     \"audience_connection\": \"Speaks to busy urban families who value sustainability and convenience\"   },   \"tagline_suggestions\": [     \"Clean Home. Clear Conscience.\",     \"Sustainability, Simplified.\",     \"Effortless Clean, Endless Care.\"   ],   \"cta_library\": [     \"Switch Smart, Clean Green.\",     \"Join the Eco Revolution.\",     \"Subscribe for a Cleaner Tomorrow.\",     \"Replenish the Right Way.\",     \"Start Your Sustainable Routine Today.\"   ] }"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        7936,
+        912
+      ],
+      "id": "c9a7512d-d4f6-48cb-a5a1-b2b8e828ca11",
+      "name": "Basic LLM Chain6"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.1-8b-instant",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        2640,
+        1296
+      ],
+      "id": "2909457f-f825-4d97-a489-f92f53273599",
+      "name": "Groq Chat Model10",
+      "credentials": {
+        "groqApi": {
+          "id": "REDACTED_GROQ_CREDENTIAL",
+          "name": "Groq API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        256,
+        1184
+      ],
+      "id": "362de3bf-1bcf-423d-b99c-f464fbc953c6",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1344,
+        1312
+      ],
+      "id": "686722b2-19e1-4ccd-b552-e8e7242597f3",
+      "name": "Wait7",
+      "webhookId": "REDACTED_WAIT_WEBHOOK_8"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.1-8b-instant",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -448,
+        1392
+      ],
+      "id": "20d8b05b-7c90-4b93-9a92-8aced2e0646d",
+      "name": "Groq Chat Model2",
+      "credentials": {
+        "groqApi": {
+          "id": "REDACTED_GROQ_CREDENTIAL",
+          "name": "Groq API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "llama-3.1-8b-instant",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        7872,
+        1120
+      ],
+      "id": "cc8fe57e-b714-4bc6-b002-b61df94ea837",
+      "name": "Groq Chat Model9",
+      "credentials": {
+        "groqApi": {
+          "id": "REDACTED_GROQ_CREDENTIAL",
+          "name": "Groq API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model in Perplexity": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model in Perplexity1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "deep dive": {
+      "main": [
+        [
+          {
+            "node": "Wait7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model in Perplexity2": {
+      "ai_tool": [
+        [
+          {
+            "node": "deep dive",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Code12",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code7": {
+      "main": [
+        [
+          {
+            "node": "Code8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code8": {
+      "main": [
+        [
+          {
+            "node": "Wait2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code12": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SetBusinessIdea": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ParseFinalReport": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Fields": {
+      "main": [
+        [
+          {
+            "node": "Wait3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Wait4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store Engagement Data": {
+      "main": [
+        [
+          {
+            "node": "Wait5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Wait6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assemble Final Deliverables": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Code13": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code14": {
+      "main": [
+        [
+          {
+            "node": "Store Engagement Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code15": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code16": {
+      "main": [
+        [
+          {
+            "node": "Assemble Final Deliverables",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Update a row",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update a row": {
+      "main": [
+        [
+          {
+            "node": "Get a row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a row": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Set Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge2": {
+      "main": [
+        [
+          {
+            "node": "Code18",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code18": {
+      "main": [
+        [
+          {
+            "node": "Update a row1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "SetBusinessIdea",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait2": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait3": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait4": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait5": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait6": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "deep dive",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain1": {
+      "main": [
+        [
+          {
+            "node": "Code7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain2": {
+      "main": [
+        [
+          {
+            "node": "ParseFinalReport",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model5": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain3": {
+      "main": [
+        [
+          {
+            "node": "Code16",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model6": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain3",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain4": {
+      "main": [
+        [
+          {
+            "node": "Code15",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model7": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain4",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain5": {
+      "main": [
+        [
+          {
+            "node": "Code14",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model8": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain5",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain6": {
+      "main": [
+        [
+          {
+            "node": "Code13",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model10": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ],
+        [
+          {
+            "node": "deep dive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait7": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model9": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain6",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": []
+}
