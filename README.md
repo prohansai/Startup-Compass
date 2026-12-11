@@ -1,149 +1,166 @@
-# Startup Compass — Autonomous AI Startup Validation & GTM Engine
+# Startup Compass — Autonomous AI Co-Founder for Market Research & GTM Strategy
 
-> **From raw startup idea to investor-ready market intelligence and multi-channel go-to-market content in under 60 seconds.**
+An end-to-end **multi-agent business intelligence and content generation system** that transforms a raw startup idea into a live-cited market research report, competitor matrix, SWOT analysis, Go-to-Market (GTM) roadmap, and multi-channel marketing kit in **5–10 minutes**—replacing weeks of manual consulting work.
 
-**Startup Compass** is an autonomous, multi-agent market research and content execution engine built on **React**, **Supabase**, and **n8n**. Instead of relying on generic single-prompt AI wrappers, it orchestrates parallel specialized AI agents with live web search, synthesis engines, and structured brand-content generators to validate startup concepts and generate actionable launch assets.
+> **Built for Scale & Reliability:** Because deep web-grounded research and multi-stage LLM synthesis take **5–10 minutes** per run, Startup Compass uses an **asynchronous job-queue architecture** (React + Supabase PostgreSQL + Realtime + 58-node n8n orchestrator) so the frontend never times out and updates live the second the report is ready.
 
 ---
 
-## Key Capabilities
+## Recruiter & Engineering Highlights
 
-* **Autonomous Multi-Agent Market Intelligence:** Executes parallel deep-dive research across market sizing, competitor landscapes, industry trends, and whitespace opportunities using live web intelligence.
-* **Structured Strategic Synthesis:** Consolidates raw multi-agent findings into an **Executive Verdict**, **Ultimate Niche Positioning**, **Phased Go-to-Market (GTM) Plan**, and **SWOT Analysis**.
-* **Automated Brand & Content Engine:** Transforms validated research insights into a complete brand identity (**Brand Voice & Persona**, **Hooks & Taglines**, **SEO Keywords & Hashtags**) alongside ready-to-publish **LinkedIn** and **Instagram** campaigns.
-* **Real-Time Asynchronous Architecture:** Decouples frontend UX from long-running agentic workflows via webhook triggers and live database state polling in Supabase.
-* **Interactive Analytics Dashboard & Export:** Renders structured JSON outputs into an interactive dual-tab executive dashboard (**Market Research** & **Content Strategy**) with one-click export capabilities.
+* **Multi-LLM Orchestration (`Gemini` + `Perplexity Sonar`):** Pairs **Perplexity Sonar** for real-time, citation-backed web research (market sizing, CAGR, live competitor pricing) with **Google Gemini** for multi-step strategic synthesis, SWOT reasoning, and brand copywriting.
+* **Custom System & User Prompt Engineering per Agent:** Every specialized node in the 58-node n8n graph operates with dedicated **System Prompts** (role, domain constraints, anti-hallucination rules, strict JSON output contracts) and dynamic **User Prompts** injected with upstream context (`business_idea`, scraped competitor profiles, niche insights).
+* **58-Node Parallel & Sequential n8n Pipeline:** Runs parallel research branches (`Market Research Agent`, `Competitive Analysis Agent`, `Deep Dive`), merges and normalizes outputs via custom JavaScript transformation nodes, and enforces deterministic JSON schemas before database persistence.
+* **Zero-Timeout Asynchronous Architecture:** Decouples the React + TypeScript UI from long-running AI execution using Supabase job state transitions (`input` → `processing` → `complete`) and live `ROW_UPDATE` Realtime subscriptions.
+
+---
+
+## Multi-LLM & Prompt-Engineered Agent Architecture
+
+| Pipeline Stage | Agent / Node Group | LLM / Engine | Prompt Engineering & Role |
+| :--- | :--- | :--- | :--- |
+| **1. Market Intelligence** | `Market Research Agent` | **Perplexity Sonar + Gemini** | Custom system prompt enforcing live web search for TAM/SAM/SOM, CAGR, and target demographics with source URLs; user prompt injects the raw startup concept. |
+| **2. Competitor Deep-Dive** | `Competitive Analysis Agent` & `Deep Dive` | **Perplexity Sonar + Gemini** | Extracts top 4 direct competitors and runs an iterative per-competitor analysis (pricing tiers, value proposition, channels, cost structure, revenue streams). |
+| **3. Strategic Synthesis** | `Market_Research_LLM` & `ParseFinalReport` | **Google Gemini + JS Code** | Consolidates multi-agent research into an Executive Verdict, Ultimate Niche, Unmet Need, SWOT Matrix, and phased GTM plan validated against a strict JSON schema. |
+| **4. Brand & Hooks** | `Brand Foundation` & `Engagement Node` | **Google Gemini** | Dedicated persona-driven system prompts to establish Brand Voice, Taglines, Hooks, and SEO/Social Keywords tailored to the validated niche. |
+| **5. Campaign Generation** | `Content Writer Agent` & `Social Media Agent` | **Google Gemini** | Generates ready-to-publish LinkedIn thought-leadership posts, long-form blog drafts, and a 3-stage Instagram launch campaign (Pre-Launch, Launch, Post-Launch) with visual concepts. |
 
 ---
 
 ## System Architecture
 
-Startup Compass uses a decoupled, event-driven architecture separating the client interface, persistent state layer, and autonomous agent orchestration backend:
-
 ![System Architecture](assets/architecture-diagram.png)
-
-### End-to-End Execution Flow
 
 ![End-to-End Workflow Sequence](assets/workflow-sequence.png)
 
-1. **Submission & Initialization:** The user submits a startup concept via the React frontend, creating a tracked record in Supabase (`status: processing`).
-2. **Webhook Trigger:** The frontend dispatches a structured payload to the n8n orchestration engine via a secure webhook.
-3. **Parallel Research & Synthesis:** n8n spawns parallel research agents, merges outputs, synthesizes strategic insights via `Market_Research_LLM`, and parses structured JSON.
-4. **Brand & Campaign Generation:** A secondary pipeline ingests the synthesized market context to generate brand positioning and platform-specific social campaigns.
-5. **State Sync & Live Render:** n8n writes the completed payload back to Supabase (`status: completed`), triggering an automatic UI update in the React dashboard.
+### How the Asynchronous Pipeline Works
+1. **Job Creation (`frontend/`):** The user submits a startup idea in `InputState.tsx`. The React app inserts a new row into Supabase (`status: 'input'`) and subscribes to Realtime updates for that `jobId`.
+2. **Webhook Handshake (`n8n`):** The frontend dispatches the `jobId` to the n8n production webhook, which immediately updates Supabase to `status: 'processing'` and decouples execution from the browser session.
+3. **Agentic Execution Loop (`5–10 mins`):** n8n executes parallel web-grounded research, per-competitor deep dives, strategic synthesis, and multi-channel content generation using custom system/user prompts and JS data-cleaning nodes.
+4. **Realtime Dashboard Render (`ResultsState.tsx`):** n8n writes the validated `final_report` JSONB payload to Supabase (`status: 'complete'`), triggering an instant UI transition into the interactive **Market Research** and **Content Strategy** tabs.
 
 ---
 
-## Multi-Agent Orchestration Pipelines (n8n)
+## n8n Multi-Agent Workflow (58 Nodes)
 
-### 1. Market Research & Strategic Synthesis Pipeline
-
-Handles webhook ingestion, parallel web-grounded research (`Market Research Agent`, `Competitive Analysis Agent`, `Deep Dive`), data merging, LLM strategic synthesis, and strict JSON schema parsing.
-
-| Stage 1: Ingestion & Parallel Research Agents | Stage 2: Synthesis & Structured Parsing |
+### Phase 1: Parallel Market & Competitor Research Pipeline
+| Webhook & Parallel Research Agents | Merge, Strategic Synthesis & JSON Parsing |
 | :---: | :---: |
 | ![n8n Research Pipeline Part 1](assets/n8n-research-1.png) | ![n8n Research Pipeline Part 2](assets/n8n-research-2.png) |
 
-### 2. Brand Foundation & Content Generation Pipeline
-
-Transforms validated market research into cohesive brand messaging, high-converting hooks, and channel-tailored social media assets.
-
-| Stage 1: Context & Field Mapping | Stage 2: Brand Foundation & Positioning |
+### Phase 2: Brand Foundation & Multi-Channel Content Pipeline
+| Brand Voice & Foundation | Engagement Hooks & Keywords |
 | :---: | :---: |
 | ![n8n Content Pipeline Part 1](assets/n8n-content-1.png) | ![n8n Content Pipeline Part 2](assets/n8n-content-2.png) |
 
-| Stage 3: Multi-Channel Copywriting Agents | Stage 4: Output Aggregation & DB Persistence |
+| LinkedIn & Blog Content Writer | Instagram Campaign & Final Assembly |
 | :---: | :---: |
 | ![n8n Content Pipeline Part 3](assets/n8n-content-3.png) | ![n8n Content Pipeline Part 4](assets/n8n-content-4.png) |
 
 ---
 
-## Sample Output & Dashboard Walkthrough
+## Dashboard Output Preview
 
-### Market Research Intelligence View
-
-Provides founders with an immediate go/no-go strategic assessment, target niche definition, phased GTM roadmap, and comprehensive SWOT breakdown.
-
-| Executive Verdict, Niche & GTM Plan | Comprehensive SWOT Analysis |
+### Tab 1: Market Research & GTM Strategy
+| Executive Verdict, Ultimate Niche & GTM Plan | SWOT Analysis Matrix |
 | :---: | :---: |
-| ![Market Research Dashboard Part 1](assets/dashboard-research-1.png) | ![Market Research Dashboard Part 2](assets/dashboard-research-2.png) |
+| ![Dashboard Market Research Part 1](assets/dashboard-research-1.png) | ![Dashboard Market Research Part 2](assets/dashboard-research-2.png) |
 
-### Content Strategy & Launch Assets View
-
-Delivers ready-to-deploy brand guidelines, messaging hooks, discoverability tags, and platform-native social campaigns.
-
-| Brand Voice, Persona & Taglines | Keywords, Hashtags & Discovery Strategy |
+### Tab 2: Brand & Content Strategy
+| Brand Voice, Hooks & LinkedIn Post | Pre-Launch & Launch Instagram Campaign |
 | :---: | :---: |
-| ![Content Strategy Dashboard Part 1](assets/dashboard-content-1.png) | ![Content Strategy Dashboard Part 2](assets/dashboard-content-2.png) |
+| ![Dashboard Content Strategy Part 1](assets/dashboard-content-1.png) | ![Dashboard Content Strategy Part 2](assets/dashboard-content-2.png) |
 
-| LinkedIn Thought-Leadership Campaign | Instagram Visual & Copy Campaign |
+| Keywords, Hashtags & Taglines | Full Multi-Stage Campaign View |
 | :---: | :---: |
-| ![Content Strategy Dashboard Part 3](assets/dashboard-content-3.png) | ![Content Strategy Dashboard Part 4](assets/dashboard-content-4.png) |
+| ![Dashboard Content Strategy Part 3](assets/dashboard-content-3.png) | ![Dashboard Content Strategy Part 4](assets/dashboard-content-4.png) |
+
+> **Full Markdown Output Sample:** See [`samples/sample-report-eco-bamboo-toothbrush.md`](samples/sample-report-eco-bamboo-toothbrush.md) for a complete, GitHub-rendered report example.
 
 ---
 
 ## Tech Stack
 
-| Layer | Technologies |
+| Layer | Technology |
 | :--- | :--- |
-| **Frontend** | React, TypeScript, Vite, Tailwind CSS, Lucide Icons |
-| **Backend & Database** | Supabase (PostgreSQL, Real-time Subscriptions, Auth) |
-| **Agent Orchestration** | n8n (Webhooks, Parallel Branches, LLM Chains, Structured Output Parsers) |
-| **AI & Search Tooling** | Large Language Models (Research & Copywriting Agents), Live Web Search APIs |
+| **Frontend** | React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui, Lucide Icons |
+| **Database & Realtime** | Supabase (PostgreSQL `JSONB`, Realtime `postgres_changes` subscriptions) |
+| **Agent Orchestration** | n8n (58-node workflow: Webhooks, Parallel Branches, Custom JS Code Nodes, Structured Parsers) |
+| **AI & Search Models** | **Google Gemini** (reasoning, SWOT/GTM synthesis, copywriting) & **Perplexity Sonar** (live web search & citations) |
 
 ---
 
-## Local Setup & Installation
+## Repository Structure
 
-### Prerequisites
-* **Node.js** (`v18+`) and `npm`
-* A **Supabase** project (URL & Anon Key)
-* An **n8n** instance (Cloud or Self-Hosted) with the Startup Compass workflow imported and active
-
-### 1. Clone the Repository
-```bash
-git clone https://github.com/<your-username>/Startup-Compass.git
-cd Startup-Compass
+```text
+Startup-Compass/
+├── README.md
+├── assets/                                    # Architecture diagrams, n8n canvas & UI screenshots (14 PNGs)
+├── frontend/                                  # React + TypeScript + Vite + shadcn-ui web app
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── InputState.tsx
+│   │   │   ├── LoadingState.tsx
+│   │   │   ├── ResultsState.tsx
+│   │   │   └── results/
+│   │   │       ├── MarketResearchTab.tsx
+│   │   │       └── ContentStrategyTab.tsx
+│   │   ├── lib/supabase.ts
+│   │   └── pages/Index.tsx
+│   ├── package.json
+│   └── .env.example
+├── workflows/
+│   └── startup-compass-n8n-workflow.json      # Sanitized 58-node n8n workflow ready for import
+└── samples/
+    └── sample-report-eco-bamboo-toothbrush.md # Complete Markdown output sample
 ```
 
-### 2. Install Dependencies
+---
+
+## Quickstart & Local Setup
+
+### 1. Supabase Database Setup
+Create a Supabase project and run the following SQL in the **SQL Editor** to create the job queue table and enable Realtime updates:
+
+```sql
+create table public.jobs (
+  id uuid primary key default gen_random_uuid(),
+  input_idea text not null,
+  status text not null default 'input' check (status in ('input', 'processing', 'complete', 'failed')),
+  final_report jsonb,
+  created_at timestamptz not null default now()
+);
+
+alter publication supabase_realtime add table public.jobs;
+```
+
+### 2. Import the n8n Workflow
+1. Open your n8n instance and go to **Workflows → Import from File**.
+2. Select [`workflows/startup-compass-n8n-workflow.json`](workflows/startup-compass-n8n-workflow.json).
+3. Attach your credentials for **Supabase**, **Google Gemini**, and **Perplexity**.
+4. Activate the workflow and copy its **Production Webhook URL**.
+
+### 3. Run the Frontend Locally
 ```bash
+cd frontend
 npm install
+cp .env.example .env
 ```
 
-### 3. Configure Environment Variables
-Create a `.env` file in the root directory:
+Update `frontend/.env` with your credentials:
 ```env
-VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_URL=https://your-project-ref.supabase.co
 VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
-VITE_N8N_WEBHOOK_URL=your_n8n_production_webhook_url
+VITE_N8N_WEBHOOK_URL=https://your-n8n-instance/webhook/market-research-webhook
 ```
 
-### 4. Run the Development Server
+Start the development server:
 ```bash
 npm run dev
 ```
 
 ---
 
-## Project Structure
-
-```text
-Startup-Compass/
-├── assets/                     # Architecture diagrams, n8n pipelines & dashboard screenshots
-├── public/                     # Static public assets
-├── src/
-│   ├── components/             # Reusable UI & report visualization components
-│   ├── pages/                  # Landing, Idea Input, and Report Dashboard views
-│   ├── lib/                    # Supabase client & API integration helpers
-│   └── types/                  # TypeScript interfaces for research & content schemas
-├── .env.example                # Environment variable template
-├── package.json
-└── README.md
-```
-
----
-
 ## License
 
-This project is licensed under the MIT License.
+This project is open-source under the [MIT License](LICENSE).
