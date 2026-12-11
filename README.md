@@ -1,6 +1,6 @@
 # Startup Compass — Autonomous AI Co-Founder for Market Research & GTM Strategy
 
-An end-to-end **multi-agent business intelligence and content generation system** that transforms a raw startup idea into a live-cited market research report, competitor matrix, SWOT analysis, Go-to-Market (GTM) roadmap, and multi-channel marketing kit in **5–10 minutes**—replacing weeks of manual consulting work.
+An end-to-end **5-agent business intelligence and content generation system** (orchestrated across a **58-node n8n graph**) that transforms a raw startup idea into a live-cited market research report, competitor matrix, SWOT analysis, Go-to-Market (GTM) roadmap, and multi-channel marketing kit in **5–10 minutes**—replacing weeks of manual consulting work.
 
 > **Built for Scale & Reliability:** Because deep web-grounded research and multi-stage LLM synthesis take **5–10 minutes** per run, Startup Compass uses an **asynchronous job-queue architecture** (React + Supabase PostgreSQL + Realtime + 58-node n8n orchestrator) so the frontend never times out and updates live the second the report is ready.
 
@@ -8,22 +8,22 @@ An end-to-end **multi-agent business intelligence and content generation system*
 
 ## Recruiter & Engineering Highlights
 
+* **5 Specialized AI Agents across 58 n8n Nodes:** Coordinates **5 dedicated AI agents** (`Market Research Agent`, `Competitive Analysis Agent`, `Market Research Synthesizer`, `Content Writer Agent`, and `Social Media Agent`) alongside parallel branches, data-cleaning JS nodes, and schema validators.
 * **Multi-LLM Orchestration (`Gemini` + `Perplexity Sonar`):** Pairs **Perplexity Sonar** for real-time, citation-backed web research (market sizing, CAGR, live competitor pricing) with **Google Gemini** for multi-step strategic synthesis, SWOT reasoning, and brand copywriting.
-* **Custom System & User Prompt Engineering per Agent:** Every specialized node in the 58-node n8n graph operates with dedicated **System Prompts** (role, domain constraints, anti-hallucination rules, strict JSON output contracts) and dynamic **User Prompts** injected with upstream context (`business_idea`, scraped competitor profiles, niche insights).
-* **58-Node Parallel & Sequential n8n Pipeline:** Runs parallel research branches (`Market Research Agent`, `Competitive Analysis Agent`, `Deep Dive`), merges and normalizes outputs via custom JavaScript transformation nodes, and enforces deterministic JSON schemas before database persistence.
+* **Custom System & User Prompt Engineering per Agent:** Every specialized agent operates with dedicated **System Prompts** (role, domain constraints, anti-hallucination rules, strict JSON output contracts) and dynamic **User Prompts** injected with upstream context (`business_idea`, scraped competitor profiles, niche insights).
 * **Zero-Timeout Asynchronous Architecture:** Decouples the React + TypeScript UI from long-running AI execution using Supabase job state transitions (`input` → `processing` → `complete`) and live `ROW_UPDATE` Realtime subscriptions.
 
 ---
 
-## Multi-LLM & Prompt-Engineered Agent Architecture
+## The 5-Agent Multi-LLM Architecture
 
-| Pipeline Stage | Agent / Node Group | LLM / Engine | Prompt Engineering & Role |
-| :--- | :--- | :--- | :--- |
-| **1. Market Intelligence** | `Market Research Agent` | **Perplexity Sonar + Gemini** | Custom system prompt enforcing live web search for TAM/SAM/SOM, CAGR, and target demographics with source URLs; user prompt injects the raw startup concept. |
-| **2. Competitor Deep-Dive** | `Competitive Analysis Agent` & `Deep Dive` | **Perplexity Sonar + Gemini** | Extracts top 4 direct competitors and runs an iterative per-competitor analysis (pricing tiers, value proposition, channels, cost structure, revenue streams). |
-| **3. Strategic Synthesis** | `Market_Research_LLM` & `ParseFinalReport` | **Google Gemini + JS Code** | Consolidates multi-agent research into an Executive Verdict, Ultimate Niche, Unmet Need, SWOT Matrix, and phased GTM plan validated against a strict JSON schema. |
-| **4. Brand & Hooks** | `Brand Foundation` & `Engagement Node` | **Google Gemini** | Dedicated persona-driven system prompts to establish Brand Voice, Taglines, Hooks, and SEO/Social Keywords tailored to the validated niche. |
-| **5. Campaign Generation** | `Content Writer Agent` & `Social Media Agent` | **Google Gemini** | Generates ready-to-publish LinkedIn thought-leadership posts, long-form blog drafts, and a 3-stage Instagram launch campaign (Pre-Launch, Launch, Post-Launch) with visual concepts. |
+| # | Agent / Stage | n8n Nodes | LLM / Engine | Prompt Engineering & Role |
+| :-: | :--- | :--- | :--- | :--- |
+| **1** | **Market Research Agent** | `Market Research Agent` | **Perplexity Sonar + Gemini** | Custom system prompt enforcing live web search for TAM/SAM/SOM, CAGR, and target demographics with source URLs; user prompt injects the raw startup concept. |
+| **2** | **Competitive Analysis Agent** | `Competitive Analysis Agent` & `Deep Dive` | **Perplexity Sonar + Gemini** | Extracts top 4 direct competitors and runs an iterative per-competitor deep dive (pricing tiers, value proposition, channels, cost structure, revenue streams). |
+| **3** | **Market Research Synthesizer** | `Market_Research_LLM` & `ParseFinalReport` | **Google Gemini + JS Code** | Consolidates multi-agent research into an Executive Verdict, Ultimate Niche, Unmet Need, SWOT Matrix, and phased GTM plan validated against a strict JSON schema. |
+| **4** | **Content Writer Agent** | `Brand Foundation`, `Engagement Node` & `Content Writer Agent` | **Google Gemini** | Persona-driven system prompts establish Brand Voice, Taglines, Hooks, and SEO Keywords before drafting LinkedIn thought-leadership posts and long-form blog articles. |
+| **5** | **Social Media Agent** | `Social Media Agent` & `Merge2` | **Google Gemini** | Generates a 3-stage Instagram launch campaign (Pre-Launch, Launch, Post-Launch) complete with hooks, captions, hashtags, and visual creative briefs. |
 
 ---
 
@@ -36,12 +36,12 @@ An end-to-end **multi-agent business intelligence and content generation system*
 ### How the Asynchronous Pipeline Works
 1. **Job Creation (`frontend/`):** The user submits a startup idea in `InputState.tsx`. The React app inserts a new row into Supabase (`status: 'input'`) and subscribes to Realtime updates for that `jobId`.
 2. **Webhook Handshake (`n8n`):** The frontend dispatches the `jobId` to the n8n production webhook, which immediately updates Supabase to `status: 'processing'` and decouples execution from the browser session.
-3. **Agentic Execution Loop (`5–10 mins`):** n8n executes parallel web-grounded research, per-competitor deep dives, strategic synthesis, and multi-channel content generation using custom system/user prompts and JS data-cleaning nodes.
+3. **5-Agent Execution Loop (`5–10 mins`):** n8n executes parallel web-grounded research, per-competitor deep dives, strategic synthesis, and multi-channel content generation across 58 nodes using custom system/user prompts and JS data-cleaning blocks.
 4. **Realtime Dashboard Render (`ResultsState.tsx`):** n8n writes the validated `final_report` JSONB payload to Supabase (`status: 'complete'`), triggering an instant UI transition into the interactive **Market Research** and **Content Strategy** tabs.
 
 ---
 
-## n8n Multi-Agent Workflow (58 Nodes)
+## n8n Multi-Agent Workflow (58 Nodes, 5 Agents)
 
 ### Phase 1: Parallel Market & Competitor Research Pipeline
 | Webhook & Parallel Research Agents | Merge, Strategic Synthesis & JSON Parsing |
@@ -85,7 +85,7 @@ An end-to-end **multi-agent business intelligence and content generation system*
 | :--- | :--- |
 | **Frontend** | React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui, Lucide Icons |
 | **Database & Realtime** | Supabase (PostgreSQL `JSONB`, Realtime `postgres_changes` subscriptions) |
-| **Agent Orchestration** | n8n (58-node workflow: Webhooks, Parallel Branches, Custom JS Code Nodes, Structured Parsers) |
+| **Agent Orchestration** | n8n (58-node workflow: 5 AI Agents, Webhooks, Parallel Branches, Custom JS Code Nodes, Structured Parsers) |
 | **AI & Search Models** | **Google Gemini** (reasoning, SWOT/GTM synthesis, copywriting) & **Perplexity Sonar** (live web search & citations) |
 
 ---
@@ -110,7 +110,7 @@ Startup-Compass/
 │   ├── package.json
 │   └── .env.example
 ├── workflows/
-│   └── startup-compass-n8n-workflow.json      # Sanitized 58-node n8n workflow ready for import
+│   └── startup-compass-n8n-workflow.json      # Sanitized 58-node, 5-agent n8n workflow ready for import
 └── samples/
     └── sample-report-eco-bamboo-toothbrush.md # Complete Markdown output sample
 ```
