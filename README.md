@@ -75,7 +75,14 @@ An end-to-end **5-agent business intelligence and content generation system** (o
 | :---: | :---: |
 | ![Dashboard Content Strategy Part 3](assets/dashboard-content-3.png) | ![Dashboard Content Strategy Part 4](assets/dashboard-content-4.png) |
 
-> **Full Markdown Output Sample:** See [`samples/sample-report-eco-bamboo-toothbrush.md`](samples/sample-report-eco-bamboo-toothbrush.md) for a complete, GitHub-rendered report example.
+---
+
+## Sample Output Reports (`samples/`)
+
+Explore two complete end-to-end reports generated across distinct business models (D2C physical product and high-ticket occasion rental):
+
+* **D2C Eco-Consumer Brand:** [`samples/sample-report-eco-bamboo-toothbrush.md`](samples/sample-report-eco-bamboo-toothbrush.md)
+* **Luxury Wedding Apparel Rental Marketplace:** [`samples/sample-report-indian-wedding-wear-rental.md`](samples/sample-report-indian-wedding-wear-rental.md)
 
 ---
 
@@ -95,8 +102,8 @@ An end-to-end **5-agent business intelligence and content generation system** (o
 ```text
 Startup-Compass/
 ├── README.md
-├── assets/                                    # Architecture diagrams, n8n canvas & UI screenshots (14 PNGs)
-├── frontend/                                  # React + TypeScript + Vite + shadcn-ui web app
+├── assets/                                          # Architecture diagrams, n8n canvas & UI screenshots (14 PNGs)
+├── frontend/                                        # React + TypeScript + Vite + shadcn-ui web app
 │   ├── src/
 │   │   ├── components/
 │   │   │   ├── InputState.tsx
@@ -110,9 +117,10 @@ Startup-Compass/
 │   ├── package.json
 │   └── .env.example
 ├── workflows/
-│   └── startup-compass-n8n-workflow.json      # Sanitized 58-node, 5-agent n8n workflow ready for import
+│   └── startup-compass-n8n-workflow.json            # Sanitized 58-node, 5-agent n8n workflow ready for import
 └── samples/
-    └── sample-report-eco-bamboo-toothbrush.md # Complete Markdown output sample
+    ├── sample-report-eco-bamboo-toothbrush.md       # D2C eco-consumer sample report
+    └── sample-report-indian-wedding-wear-rental.md  # Luxury wedding rental sample report
 ```
 
 ---
