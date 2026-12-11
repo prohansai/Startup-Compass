@@ -81,8 +81,8 @@ An end-to-end **5-agent business intelligence and content generation system** (o
 
 Explore two complete end-to-end reports generated across distinct business models (D2C physical product and high-ticket occasion rental):
 
-* **D2C Eco-Consumer Brand:** [`samples/sample-report-eco-friendly-bamboo-toothbrush-india.md`](samples/sample-report-eco-bamboo-toothbrush.md)
-* **Luxury Wedding Apparel Rental Marketplace:** [`samples/sample-report-indian-wedding-designer-apparel-rental.md`](samples/sample-report-indian-wedding-wear-rental.md)
+- **D2C Eco-Consumer Brand:** [`samples/sample-report-eco-friendly-bamboo-toothbrush-india.md`](samples/sample-report-eco-friendly-bamboo-toothbrush-india.md)
+- **Luxury Wedding Apparel Rental Marketplace:** [`samples/sample-report-indian-wedding-designer-apparel-rental.md`](samples/sample-report-indian-wedding-designer-apparel-rental.md)
 
 ---
 
